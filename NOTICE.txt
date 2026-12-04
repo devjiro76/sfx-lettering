@@ -1,0 +1,56 @@
+식자판(웹툰 식자 도구) — 함께 실린 구성요소 고지
+
+이 사이트의 프로그램은 © 2026 devjiro76, All rights reserved 입니다(이용 약관: terms.html).
+아래 구성요소는 각자의 라이선스를 따르며, 그 라이선스가 이용 약관보다 먼저입니다.
+
+== opentype.js (MIT) ==
+The MIT License (MIT)
+
+Copyright (c) 2020 Frederik De Bleser
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+== resvg, resvg-js / @resvg/resvg-wasm (MPL-2.0) ==
+고치지 않고 그대로 실었습니다. 소스: https://github.com/yisibl/resvg-js , https://github.com/linebender/resvg
+라이선스 원문: https://mozilla.org/MPL/2.0/
+
+== 서체 (SIL Open Font License 1.1) ==
+Bagel Fat One: bagelfatone/OFL.txt
+Black And White Picture: blackandwhitepicture/OFL.txt
+Black Han Sans: blackhansans/OFL.txt
+Cute Font: cutefont/OFL.txt
+Do Hyeon: dohyeon/OFL.txt
+Dokdo: dokdo/OFL.txt
+Dongle: dongle/OFL.txt
+East Sea Dokdo: eastseadokdo/OFL.txt
+Gaegu: gaegu/OFL.txt
+Gamja Flower: gamjaflower/OFL.txt
+Gasoek One: gasoekone/OFL.txt
+Gugi: gugi/OFL.txt
+Hi Melody: himelody/OFL.txt
+Jua: jua/OFL.txt
+Kirang Haerang: kiranghaerang/OFL.txt
+Moirai One: moiraione/OFL.txt
+Nanum Brush Script: nanumbrushscript/OFL.txt
+Nanum Pen Script: nanumpenscript/OFL.txt
+Poor Story: poorstory/OFL.txt
+Pretendard SemiBold: pretendard/OFL.txt
+Pretendard ExtraBold: pretendard/OFL.txt
+Single Day: singleday/OFL.txt
+Song Myung: songmyung/OFL.txt
+Yeon Sung: yeonsung/OFL.txt

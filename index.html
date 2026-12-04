@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>식자판 · 웹툰 식자 도구</title>
+  <meta name="description" content="식자판은 웹툰 컷 그림에 말풍선 · 효과음 글자 · 효과선을 얹는 식자 도구입니다. 설치 없이 브라우저에서 씁니다.">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/main-DuymeYRW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BHc4_DUP.css">
+</head>
+<body data-board="blank" data-layer="sfx">
+  <header id="top">
+    <h1 class="mark" aria-label="식자판: 웹툰 식자 도구">식자판</h1>
+    <button id="file-menu" class="ghost" aria-haspopup="menu">파일 ▾</button>
+    <span class="group">
+      <button id="undo" class="ghost icon" title="되돌리기 (⌘Z)" aria-label="되돌리기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 2 6l3 3"/><path d="M2 6h7.5a4 4 0 0 1 0 8H7"/></svg></button>
+      <button id="redo" class="ghost icon" title="다시 하기 (⇧⌘Z)" aria-label="다시 하기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m11 3 3 3-3 3"/><path d="M14 6H6.5a4 4 0 0 0 0 8H9"/></svg></button>
+    </span>
+    <button id="find-open" title="효과음 · 말풍선 · 효과선을 이름으로 찾습니다 (⌘K 또는 /)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>찾기<kbd>⌘K</kbd></button>
+    <span id="doc-status" class="sub" role="status"></span>
+    <span class="spacer"></span>
+    <button id="phone-view" class="cuts-only" title="폰 폭(390px)으로 읽히는지 봅니다">폰으로 보기</button>
+    <button id="export" class="primary" title="판 전체를 내보냅니다">내보내기</button>
+  </header>
+  <main>
+    <aside id="outline" aria-label="컷과 글">
+      <div class="pane-title"><strong>컷과 글</strong><span class="spacer"></span><button id="script-open" hidden title="대본을 붙여넣으면 컷마다 풍선으로 놓습니다">대본 붙여넣기</button></div>
+      <p id="outline-count" class="sub"></p>
+      <div id="outline-body"></div>
+    </aside>
+    <section id="center">
+      <div id="stage-wrap">
+        <div id="message" role="status" hidden></div>
+        <div id="adds" class="cuts-only" role="group" aria-label="더하기">
+          <button id="balloon-add">＋ 말풍선</button>
+          <button id="sfx-add">＋ 효과음</button>
+          <button id="fx-add" title="집중선·속도선·충격선·떨림선을 그림 위에 얹습니다">＋ 효과선 ▾</button>
+          <span class="sub">빈 곳을 두 번 눌러도 됩니다</span>
+        </div>
+        <div id="stage" tabindex="-1">
+          <div id="strip">
+            <div id="floats">
+              <div id="mini" role="toolbar" aria-label="고른 것" hidden></div>
+              <div id="edit-box" hidden>
+                <textarea id="text" rows="1" maxlength="200" spellcheck="false" aria-label="글" placeholder="글을 입력하세요"></textarea>
+                <div id="letter-bar" hidden></div>
+                <div class="row">
+                  <button id="word-open" title="효과음 낱말 사전에서 고릅니다">낱말 찾기</button>
+                  <span class="hint" id="edit-hint">Enter 줄바꿈 · Esc 닫기</span>
+                </div>
+                <div id="words" hidden>
+                  <input id="word-search" type="search" placeholder="낱말·갈래 찾기" aria-label="낱말 찾기">
+                  <div id="word-list"></div>
+                </div>
+              </div>
+              <div id="brush-ring" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div id="tool-note" role="status" hidden></div>
+        <div id="corner">
+          <span class="seg blank-only" id="backdrop" role="group" aria-label="바탕 바꿔 보기">
+            <button data-backdrop="checker" class="on" title="투명 바탕">투명</button>
+            <button data-backdrop="white" title="흰 바탕 위에서 보기">흰</button>
+            <button data-backdrop="black" title="검은 바탕 위에서 보기">검정</button>
+          </span>
+          <span class="seg zoom" role="group" aria-label="확대·축소">
+            <button id="zoom-out" aria-label="축소" title="축소">−</button>
+            <button id="zoom-fit" title="화면에 맞춤">100%</button>
+            <button id="zoom-in" aria-label="확대" title="확대 (⌘ 휠)">+</button>
+          </span>
+        </div>
+        <div id="drop-cover" aria-hidden="true"><span>여기에 놓아 그림 열기<small>작업 파일(.sfx.json)이면 작업을 엽니다</small></span></div>
+      </div>
+      <section id="shapes" aria-label="모양">
+        <div class="bar">
+          <span class="seg" id="shape-tabs" role="group" aria-label="모양 갈래">
+            <button data-tab="sfx">효과음 27</button>
+            <button data-tab="balloon">말풍선 31</button>
+            <button data-tab="stars" title="저장한 모양">☆ 내 모양</button>
+          </span>
+          <span id="shape-groups" class="chips"></span>
+          <span id="shape-note" class="sub"></span>
+          <span class="spacer"></span>
+          <span id="shape-gacha" class="group">
+            <button data-pick="mutate" title="지금 모양을 조금씩 바꾼 12개에서 고릅니다">비슷한 모양</button>
+            <button data-pick="fill" title="모양은 두고 색·채우기·테두리만 바꾼 12개에서 고릅니다">다른 색</button>
+          </span>
+          <button id="shape-stars-menu" aria-label="내 모양 내보내기·가져오기" hidden>⋯</button>
+          <button id="shape-all">전체 보기 ▴</button>
+          <button id="shape-fold" class="ghost" aria-expanded="true">접기 ▾</button>
+        </div>
+        <div id="shape-row"></div>
+      </section>
+    </section>
+    <aside id="controls" aria-label="다듬기"><div id="tune"></div></aside>
+  </main>
+  <nav id="drawers" aria-label="서랍">
+    <button data-drawer="shapes">모양</button>
+    <button data-drawer="tune">다듬기</button>
+    <button data-drawer="list">컷과 글</button>
+  </nav>
+  <input id="open-image" type="file" accept="image/*" multiple hidden>
+  <input id="open-scene" type="file" accept=".json,application/json" hidden>
+  <input id="cut-add" type="file" accept="image/*" multiple hidden>
+  <input id="star-import" type="file" accept=".json,application/json" hidden>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="dialog">
+    <h2></h2>
+    <div class="body"></div>
+    <div class="row"><button value="ok" class="primary">확인</button><button value="cancel">닫기</button></div>
+  </dialog>
+</body>
+</html>
